@@ -11,6 +11,9 @@
 .img-a { background-image: url('assets/horse-portrait.png'); background-position: center 36%; }
 .img-b { background-image: url('assets/riding-service.png'); background-position: center 52%; }
 .img-c { background-image: url('assets/riding-gallery.png'); background-position: 22% center; }
+.img-d { background-image:url('assets/riding-service.png');background-position:72% center; }
+.services2 { padding-left:max(20px,calc((100% - 1120px)/2));padding-right:max(20px,calc((100% - 1120px)/2)); }
+.service-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .horse-card { background-image: url('assets/horse-portrait.png'); }
 .horse-card.h1 { background-position: 48% 30%; }
 .horse-card.h2 { background-image: url('assets/riding-service.png'); background-position: 34% center; }
@@ -40,9 +43,10 @@
 .about-band .about-text { width:100%;margin:0;background:#ae6c54;padding:80px max(40px,calc((100% - 900px)/2)); }
 .about-band .arch-wide { width:100%;height:360px; }
 .logo img { grid-row:1/3;width:40px;height:40px;object-fit:contain;transform:scale(1.3); }
-.logo.logo-full { display:block;width:78px;height:78px;overflow:hidden; }
-.logo.logo-full img { width:78px;height:78px;object-fit:contain;object-position:center;transform:none;filter:invert(1);mix-blend-mode:normal; }
-footer .logo.logo-full,footer .logo.logo-full img { width:110px;height:110px; }
+.logo.logo-full { display:block;width:78px;height:54px;overflow:hidden; }
+.logo.logo-full img { display:block;width:78px;height:78px;object-fit:contain;object-position:center top;transform:none;filter:invert(1);mix-blend-mode:normal; }
+footer .logo.logo-full { width:110px;height:76px; }
+footer .logo.logo-full img { width:110px;height:110px; }
 .gallery2 { overflow: hidden; }
 .gallery-controls { width:min(900px,calc(100% - 40px));margin:-30px auto 22px;display:flex;align-items:center;justify-content:flex-end;gap:12px; }
 .gallery-controls span { font-size:8px;letter-spacing:.16em;text-transform:uppercase; }
@@ -54,12 +58,46 @@ footer .logo.logo-full,footer .logo.logo-full img { width:110px;height:110px; }
 .gallery-strip .shot-landscape { background-image:url('assets/hero.png');background-position:center; }
 .gallery-strip .shot-horse-two { background-position:58% 35%; }
 .logo b { white-space:nowrap; }
+.booking2 { grid-template-columns:minmax(0,.8fr) minmax(420px,1.2fr); }
+.booking2 form { padding:28px; }
+.calendar-head { display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;margin-bottom:14px; }
+.calendar-head strong { font:22px 'Cormorant Garamond';text-transform:uppercase;letter-spacing:.08em; }
+.calendar-head button,.calendar-days button,.time-slots button { border:1px solid #b8ad9b;background:transparent;cursor:pointer; }
+.calendar-head button { width:34px;height:34px;border-radius:50%; }
+.calendar-week,.calendar-days { display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center; }
+.calendar-week { margin-bottom:5px;color:#857e72;font-size:7px;text-transform:uppercase; }
+.calendar-days button,.calendar-days span { aspect-ratio:1;display:grid;place-items:center;font:10px Montserrat; }
+.calendar-days button:hover:not(:disabled),.calendar-days button.selected { background:#b97055;color:#fff;border-color:#b97055; }
+.calendar-days button:disabled { opacity:.28;cursor:not-allowed;text-decoration:line-through; }
+.time-area { border-top:1px solid #cfc4b2;margin-top:14px;padding-top:13px; }
+.time-area>small { display:block;margin-bottom:9px;font-size:7px;text-transform:uppercase;letter-spacing:.14em; }
+.time-slots { display:flex;gap:6px;flex-wrap:wrap; }
+.time-slots p { margin:0;font-size:9px;color:#8b8377; }
+.time-slots button { padding:8px 10px;font:9px Montserrat; }
+.time-slots button:hover:not(:disabled),.time-slots button.selected { background:#747562;color:#fff; }
+.time-slots button:disabled { opacity:.25;text-decoration:line-through;cursor:not-allowed; }
+.booking-status { min-height:16px;margin:0;text-align:center;color:#9a523d;font-size:9px;line-height:1.4; }
+.booking2 form>button:disabled { opacity:.55;cursor:wait; }
+
+@media (max-width:900px) {
+  html,body { width:100%;max-width:100%;overflow-x:hidden; }
+  .booking2 { grid-template-columns:1fr;padding:72px 32px;gap:34px; }
+  .booking-copy,.booking2 form { width:min(560px,100%);margin:0 auto; }
+  .booking2 form { padding:28px; }
+  footer { grid-template-columns:1fr 1fr;gap:30px;padding-left:32px;padding-right:32px; }
+  footer .logo { grid-column:1/-1; }
+}
+
+@media (max-width:1100px) and (min-width:761px) {
+  .service-list { grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:auto; }
+}
 
 @media (max-width:760px) {
   html,body { width:100%;max-width:100%;overflow-x:hidden; }
   .topbar { width:calc(100% - 32px);height:72px; }
   .topbar .logo b { font-size:12px;letter-spacing:.14em; }
-  .topbar .logo.logo-full,.topbar .logo.logo-full img { width:58px;height:58px; }
+  .topbar .logo.logo-full { width:58px;height:40px; }
+  .topbar .logo.logo-full img { width:58px;height:58px; }
   .hero2 { height:680px;min-height:100svh; }
   .hero-card { width:calc(100% - 32px);min-height:390px;padding:30px 12px;top:49%; }
   .hero-card p { font-size:7px;line-height:1.5;letter-spacing:.15em; }
@@ -79,7 +117,7 @@ footer .logo.logo-full,footer .logo.logo-full img { width:110px;height:110px; }
   .facts { gap:6px; }
   .facts span { font-size:7px; }
   .services2,.horses2 { padding-left:16px;padding-right:16px; }
-  .service-list { width:100%; }
+  .service-list { width:100%;grid-template-columns:1fr; }
   .card-img { height:280px; }
   .horse-grid { gap:10px; }
   .horse-card { height:250px;border-radius:90px 90px 0 0; }
@@ -90,6 +128,7 @@ footer .logo.logo-full,footer .logo.logo-full img { width:110px;height:110px; }
   .gallery-strip .gallery-shot,.gallery-strip .gallery-shot:not(.main-shot) { display:block;flex-basis:84vw;height:300px; }
   .gallery2>p:last-child { padding:0 22px;line-height:1.5; }
   .booking2 { width:100%;padding:62px 20px;gap:24px; }
+  .booking2 { grid-template-columns:1fr; }
   .booking2 h2 { font-size:clamp(35px,11vw,48px);line-height:1;letter-spacing:.07em; }
   .booking2 form { width:100%;padding:28px 22px; }
   footer { padding:42px 22px; }

@@ -32,7 +32,7 @@
 
     <section class="intro paper" id="about">
       <div class="portrait arch reveal"></div>
-      <div class="intro-copy reveal"><p class="overline">НАША ФИЛОСОФИЯ</p><h2>ЛОШАДИ</h2><p>Свобода движения, тишина полей и доверие между человеком и лошадью. Мы приглашаем познакомиться с Башкортостаном неспешно — верхом.</p><p>Прогулки подходят новичкам: перед маршрутом инструктор познакомит вас с лошадью и объяснит основы управления.</p><a class="text-link" href="#services">НАШИ УСЛУГИ →</a></div>
+      <div class="intro-copy reveal"><p class="overline">ПРОГУЛКА НА</p><h2>ЛОШАДИ</h2><p>Свобода движения, тишина полей и доверие между человеком и лошадью. Мы приглашаем познакомиться с Башкортостаном неспешно — верхом.</p><p>Прогулки подходят новичкам: перед маршрутом инструктор познакомит вас с лошадью и объяснит основы управления.</p><a class="text-link" href="#services">НАШИ УСЛУГИ →</a></div>
     </section>
 
     <section class="statement"><p>«Иногда нужно замедлиться,<br>чтобы почувствовать свободу»</p></section>
@@ -47,15 +47,31 @@
       <div class="service-list">
         <article class="reveal"><div class="arch card-img img-a"></div><h3>Прокат по поводу</h3><p>Первое знакомство с лошадью на территории.</p><b>350 ₽</b><a href="#booking">ВЫБРАТЬ</a></article>
         <article class="reveal"><div class="arch card-img img-b"></div><h3>Конная прогулка</h3><p>Часовой маршрут шагом с инструктором.</p><b>1 200 ₽</b><a href="#booking">ВЫБРАТЬ</a></article>
-        <article class="reveal"><div class="arch card-img img-c"></div><h3>Фотосессия</h3><p>Аренда лошади для красивой съёмки.</p><b>1 200 ₽</b><a href="#booking">ВЫБРАТЬ</a></article>
+        <article class="reveal"><div class="arch card-img img-c"></div><h3>Аренда лошади</h3><p>Спокойная лошадь для вашей фотосессии.</p><b>1 200 ₽</b><a href="#booking">ВЫБРАТЬ</a></article>
+        <article class="reveal"><div class="arch card-img img-d"></div><h3>Услуги фотографа</h3><p>Профессиональная съёмка в природных локациях.</p><b>2 500 ₽</b><a href="#booking">ВЫБРАТЬ</a></article>
       </div>
     </section>
 
-    <section class="horses2" id="horses"><p class="overline center">ПОЗНАКОМЬТЕСЬ С НАМИ</p><h2 class="section-title">НАШИ ЛОШАДИ</h2><div class="horse-grid"><div class="horse-card h1"><span>СПОКОЙНЫЙ</span></div><div class="horse-card h2"><span>ВНИМАТЕЛЬНЫЙ</span></div><div class="horse-card h3"><span>ДРУЖЕЛЮБНЫЙ</span></div><div class="horse-card h4"><span>НАДЁЖНЫЙ</span></div></div><a class="pill" href="#booking">ПОЗНАКОМИТЬСЯ</a></section>
+    <section class="horses2" id="horses"><p class="overline center">ПОЗНАКОМЬТЕСЬ С НАМИ</p><h2 class="section-title">НАШИ ЛОШАДИ</h2><div class="horse-grid"><div class="horse-card h1"><span>ГНЕДОЙ</span></div><div class="horse-card h2"><span>ВОРОНОЙ</span></div><div class="horse-card h3"><span>РЫЖИЙ</span></div><div class="horse-card h4"><span>ТЁМНО-ГНЕДОЙ</span></div></div><a class="pill" href="#booking">ПОЗНАКОМИТЬСЯ</a></section>
 
     <section class="gallery2 paper" id="gallery"><p class="overline center">МОМЕНТЫ ПРОГУЛОК</p><h2 class="section-title">ФОТО</h2><div class="gallery-controls"><button type="button" data-gallery="prev" aria-label="Предыдущее фото">←</button><span>Листайте фотографии</span><button type="button" data-gallery="next" aria-label="Следующее фото">→</button></div><div class="gallery-strip"><div class="gallery-shot shot-horse"></div><div class="gallery-shot main-shot"></div><div class="gallery-shot shot-riders"></div><div class="gallery-shot shot-landscape"></div><div class="gallery-shot shot-horse-two"></div></div><p>Ветер в гриве, тёплый свет и простор вокруг — фотографии, к которым хочется возвращаться.</p></section>
 
-    <section class="booking2" id="booking"><div class="booking-copy"><p class="overline">ОСТАЛСЯ ОДИН ШАГ</p><h2>ЗАБРОНИРУЙТЕ<br>ПРОГУЛКУ</h2><p>Оставьте контакты — мы свяжемся с вами и подберём удобное время.</p></div><form id="form2"><input required placeholder="Ваше имя"><input required type="tel" placeholder="Номер телефона"><select><option>Конная прогулка</option><option>Прокат по поводу</option><option>Фотосессия</option><option>Услуги фотографа</option></select><button>ОТПРАВИТЬ ЗАЯВКУ</button></form></section>
+    <section class="booking2" id="booking">
+      <div class="booking-copy"><p class="overline">ВЫБЕРИТЕ УДОБНОЕ ВРЕМЯ</p><h2>ЗАБРОНИРУЙТЕ<br>ПРОГУЛКУ</h2><p>Свободные часы отмечены светлым цветом. Занятые интервалы нельзя выбрать.</p></div>
+      <form id="form2">
+        <div class="calendar-head"><button type="button" id="monthPrev" aria-label="Предыдущий месяц">←</button><strong id="monthTitle"></strong><button type="button" id="monthNext" aria-label="Следующий месяц">→</button></div>
+        <div class="calendar-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <div class="calendar-days" id="calendarDays" aria-label="Выбор даты"></div>
+        <input type="hidden" name="date" id="bookingDate" required>
+        <div class="time-area"><small>Доступное время</small><div class="time-slots" id="timeSlots"><p>Сначала выберите дату</p></div></div>
+        <input type="hidden" name="time" id="bookingTime" required>
+        <input name="name" required placeholder="Ваше имя">
+        <input name="phone" required type="tel" placeholder="Номер телефона">
+        <select name="service"><option>Конная прогулка</option><option>Прокат по поводу</option><option>Аренда лошади для фотосессии</option><option>Услуги фотографа</option></select>
+        <button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+        <p class="booking-status" id="bookingStatus" role="status"></p>
+      </form>
+    </section>
   </main>
 
   <footer><a class="logo logo-full" href="#home"><img src="assets/logo1-transparent.png" alt="Конные прогулки — Старые Туймазы"></a><div><p>Старые Туймазы</p><p>Республика Башкортостан</p></div><div><p>Только по предварительной записи</p><p>© 2026</p></div></footer>
