@@ -2,87 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Конные прогулки в Старых Туймазах: спокойные лошади, живописные маршруты и фотосессии. Запись по предварительному бронированию.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="refresh" content="0;url=index2.html">
+  <link rel="canonical" href="index2.html">
   <title>Конные прогулки в Старых Туймазах</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <script>
+    const target = `index2.html${location.search}${location.hash}`;
+    location.replace(target);
+  </script>
 </head>
 <body>
-  <header class="header" id="home">
-    <div class="nav shell">
-      <a class="brand" href="#home" aria-label="На главную">
-        <span class="brand-mark">♞</span><span><b>КОННЫЕ ПРОГУЛКИ</b><small>Старые Туймазы</small></span>
-      </a>
-      <nav class="nav-links" aria-label="Основная навигация">
-        <a href="#services">Услуги</a><a href="#route">Маршрут</a><a href="#photos">Фотосессии</a><a href="#story">О нас</a><a href="#contacts">Контакты</a>
-      </nav>
-      <a class="button button-small" href="#booking">Забронировать</a>
-      <button class="menu" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-content shell">
-        <p class="eyebrow" data-content="location">Старые Туймазы · Башкортостан</p>
-        <h1 data-content="heroTitle">Почувствуйте<br>Башкортостан <em>верхом</em></h1>
-        <p class="lead" data-content="heroLead">Неспешные конные прогулки среди полей и холмов. Спокойные лошади и инструктор рядом на всём маршруте.</p>
-        <div class="hero-actions"><a class="button" href="#booking">Забронировать прогулку</a><a class="button ghost" href="#route">Посмотреть маршрут <span>↗</span></a></div>
-      </div>
-      <div class="hero-bottom shell">
-        <div><i>♞</i><span>Спокойные<br>лошади</span></div><div><i>⌁</i><span>Живописные<br>маршруты</span></div><div><i>♙</i><span>Инструктор<br>рядом</span></div><div><i>▣</i><span>Красивые<br>кадры</span></div><div><i>◇</i><span>Можно<br>без опыта</span></div>
-      </div>
-    </section>
-
-    <section class="section shell" id="services">
-      <div class="section-heading"><p class="eyebrow dark">Выберите своё впечатление</p><h2>Наши услуги</h2><p>От первого знакомства с лошадью до прогулки по открытым просторам.</p></div>
-      <div class="services-grid">
-        <article class="service-card" data-service="0"><div class="service-image service-one"><span>01</span></div><div class="service-copy"><h3>Прокат по поводу</h3><p>Небольшое знакомство с лошадью на территории.</p><div class="service-meta"><b>350 ₽</b><small>за круг</small></div></div></article>
-        <article class="service-card featured" data-service="1"><div class="service-image service-two"><span>02</span></div><div class="service-copy"><h3>Конная прогулка</h3><p>Неспешный маршрут шагом в сопровождении инструктора.</p><div class="service-meta"><b>1 200 ₽</b><small>1 час</small></div></div></article>
-        <article class="service-card" data-service="2"><div class="service-image service-three"><span>03</span></div><div class="service-copy"><h3>Лошадь для фотосессии</h3><p>Аренда спокойной лошади для вашей съёмки.</p><div class="service-meta"><b>1 200 ₽</b><small>1 час</small></div></div></article>
-        <article class="service-card" data-service="3" id="photos"><div class="service-image service-four"><span>04</span></div><div class="service-copy"><h3>Услуги фотографа</h3><p>Профессиональные фотографии в природных локациях.</p><div class="service-meta"><b>2 500 ₽</b><small>1 час · лошадь отдельно</small></div></div></article>
-      </div>
-    </section>
-
-    <section class="route-section" id="route">
-      <div class="route shell">
-        <div class="route-copy"><p class="eyebrow">Тишина, простор и свежий воздух</p><h2>Красивые места<br>для ваших прогулок</h2><p>Маршрут проходит по живописным полям рядом со Старыми Туймазами. Темп и продолжительность подбираем под ваш опыт.</p><a href="#booking">Выбрать прогулку <span>↗</span></a></div>
-        <div class="route-map" aria-label="Схема маршрута"><span class="path"></span><div class="point p1"><i></i>Старт</div><div class="point p2"><i></i>Лесная опушка</div><div class="point p3"><i></i>Панорамный вид</div><div class="point p4"><i></i>Возвращение</div></div>
-      </div>
-    </section>
-
-    <section class="story shell" id="story">
-      <div class="story-art"><span class="sun"></span><div class="ridge r1"></div><div class="ridge r2"></div><div class="horse-line">♞</div></div>
-      <div class="story-copy"><p class="eyebrow dark">Край всадников</p><h2>Знакомство с Башкортостаном — неспешно, верхом</h2><p>Лошадь веками была частью жизни этого края. Мы продолжаем эту традицию просто и бережно: знакомим с лошадью, объясняем основы и отправляемся навстречу природе.</p><p>Если вы никогда не сидели в седле — это не помеха. Перед прогулкой обязательно проводим инструктаж.</p></div>
-    </section>
-
-    <section class="steps section shell">
-      <div class="section-heading"><p class="eyebrow dark">Всё просто</p><h2>Как проходит прогулка</h2></div>
-      <div class="steps-row"><div><b>01</b><i>▤</i><h3>Оставляете заявку</h3></div><div><b>02</b><i>☏</i><h3>Подтверждаем дату</h3></div><div><b>03</b><i>⌖</i><h3>Приезжаете к нам</h3></div><div><b>04</b><i>♞</i><h3>Знакомимся</h3></div><div><b>05</b><i>♢</i><h3>Проходим инструктаж</h3></div><div><b>06</b><i>☀</i><h3>Отправляемся в путь</h3></div></div>
-    </section>
-
-    <section class="booking" id="booking">
-      <div class="booking-inner shell">
-        <div class="booking-intro"><p class="eyebrow">Предварительная запись</p><h2>Забронируйте<br>свою прогулку</h2><p>Оставьте контакты — мы свяжемся с вами, уточним детали и подтвердим удобное время.</p><ul><li>Можно без опыта</li><li>Инструктор сопровождает маршрут</li><li>Темп подбирается индивидуально</li></ul></div>
-        <form class="booking-form" id="bookingForm">
-          <div class="form-title"><span>Заявка на прогулку</span><small>Ответим в ближайшее время</small></div>
-          <label>Как к вам обращаться?<input name="name" required placeholder="Ваше имя"></label>
-          <label>Номер телефона<input name="phone" required inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
-          <div class="form-row"><label>Выберите услугу<select name="service"><option>Конная прогулка</option><option>Прокат по поводу</option><option>Лошадь для фотосессии</option><option>Услуги фотографа</option></select></label><label>Количество<select name="people"><option>1 человек</option><option>2 человека</option><option>3 человека</option><option>4 человека</option></select></label></div>
-          <label>Комментарий<textarea name="comment" rows="2" placeholder="Желаемая дата и время"></textarea></label>
-          <button class="button" type="submit">Отправить заявку <span>↗</span></button>
-          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contacts"><div class="shell footer-grid"><a class="brand" href="#home"><span class="brand-mark">♞</span><span><b>КОННЫЕ ПРОГУЛКИ</b><small>Старые Туймазы</small></span></a><div><small>Место прогулок</small><p data-content="footerLocation">Старые Туймазы<br>Республика Башкортостан</p></div><div><small>Телефон для записи</small><p data-content="phone">Укажите телефон<br>в админ-панели</p></div><a class="top" href="#home">Наверх ↑</a></div><div class="shell footer-bottom"><span>© 2026 Конные прогулки</span><a class="admin-link" href="admin.html">Управление сайтом</a></div></footer>
-  <div class="toast" role="status">Спасибо! Заявка подготовлена — мы скоро свяжемся.</div>
-  <script src="script.js"></script>
+  <p><a href="index2.html">Перейти на сайт конных прогулок</a></p>
 </body>
 </html>
