@@ -2,8 +2,16 @@
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    header('Allow: GET');
+    http_response_code(405);
+    echo json_encode(['error' => 'Метод не поддерживается'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $month = $_GET['month'] ?? '';
-if (!preg_match('/^\d{4}-\d{2}$/', $month)) {
+$monthDate = DateTimeImmutable::createFromFormat('!Y-m', $month);
+if (!$monthDate || $monthDate->format('Y-m') !== $month) {
     http_response_code(422);
     echo json_encode(['error' => 'Неверный месяц'], JSON_UNESCAPED_UNICODE);
     exit;
@@ -18,6 +26,10 @@ $busy = [];
 foreach ($stmt->fetchAll() as $row) {
     $busy[$row['booking_date']][] = $row['start_time'];
 }
+foreach ($busy as &$times) {
+    sort($times);
+}
+unset($times);
 
 echo json_encode([
     'busy' => $busy,

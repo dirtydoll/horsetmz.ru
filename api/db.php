@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Yekaterinburg');
+
 header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
 
 $configFile = __DIR__ . '/config.php';
 if (!is_file($configFile)) {

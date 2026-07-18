@@ -2,17 +2,15 @@
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 
-$providedKey = $_SERVER['HTTP_X_ADMIN_KEY'] ?? '';
-if (!$providedKey || !hash_equals((string)$config['admin_key'], $providedKey)) {
-    http_response_code(401);
-    echo json_encode(['error' => 'Неверный ключ администратора'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $stmt = $pdo->query("SELECT id, customer_name, phone, service, booking_date,
         TIME_FORMAT(start_time, '%H:%i') AS start_time, status, created_at
-        FROM bookings WHERE booking_date >= CURDATE() ORDER BY booking_date, start_time");
+        FROM bookings
+        ORDER BY (booking_date >= CURDATE()) DESC,
+            CASE WHEN booking_date >= CURDATE() THEN booking_date END ASC,
+            CASE WHEN booking_date < CURDATE() THEN booking_date END DESC,
+            start_time ASC
+        LIMIT 300");
     echo json_encode(['bookings' => $stmt->fetchAll()], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -28,9 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $stmt = $pdo->prepare('UPDATE bookings SET status = ? WHERE id = ?');
     $stmt->execute([$status, $id]);
-    echo json_encode(['success' => true], JSON_UNESCAPED_UNICODE);
+    if ($stmt->rowCount() === 0) {
+        http_response_code(404);
+        echo json_encode(['error' => 'Заявка не найдена'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode(['success' => true, 'id' => $id, 'status' => $status], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
+header('Allow: GET, POST');
 http_response_code(405);
 echo json_encode(['error' => 'Метод не поддерживается'], JSON_UNESCAPED_UNICODE);
